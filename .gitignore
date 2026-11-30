@@ -1,3 +1,6 @@
 *.swo
 *.swp
 *.swn
+
+# local build output (go build ./...)
+/orborus
