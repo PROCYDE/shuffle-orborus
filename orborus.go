@@ -3082,6 +3082,12 @@ func mainLoop() {
 			continue
 		}
 
+		// A failed request only slows down until the next one works. Sensors
+		// change their polling time on purpose.
+		if !sensorMode.Enabled {
+			sleepTime = originalSleepTime
+		}
+
 		if hasStarted && len(executionRequests.Data) > 0 {
 			//log.Printf("[INFO] Body: %s", string(body))
 			// Type string `json:"type"`
